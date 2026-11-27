@@ -1,0 +1,65 @@
+[
+  {
+    "term": "2026 S1",
+    "course": "How to Survive in the World of Misinformation",
+    "role": "Instructor",
+    "institution": "Hong Kong Baptist University",
+    "students": 88,
+    "responses": null,
+    "rating": null
+  },
+  {
+    "term": "2025 S2",
+    "course": "How to Survive in the World of Misinformation",
+    "role": "Instructor",
+    "institution": "Hong Kong Baptist University",
+    "students": 71,
+    "rating": 4.75,
+    "responses": 16
+  },
+  {
+    "term": "2025 S1",
+    "course": "How to Survive in the World of Misinformation",
+    "role": "Instructor",
+    "institution": "Hong Kong Baptist University",
+    "students": 71,
+    "rating": 4.86,
+    "responses": 14
+  },
+  {
+    "term": "2024 S3",
+    "course": "How to Survive in the World of Misinformation",
+    "role": "Instructor",
+    "institution": "Hong Kong Baptist University",
+    "students": 56,
+    "rating": 3.8,
+    "responses": 5
+  },
+  {
+    "term": "2024 S2",
+    "course": "How to Survive in the World of Misinformation",
+    "role": "Instructor",
+    "institution": "Hong Kong Baptist University",
+    "students": 45,
+    "rating": 4.5,
+    "responses": 4
+  },
+  {
+    "term": "2022",
+    "course": "Compilers",
+    "role": "Teaching Assistant",
+    "level": "Undergraduate",
+    "institution": "Harbin Institute of Technology, Shenzhen",
+    "students": null,
+    "rating": null
+  },
+  {
+    "term": "2020",
+    "course": "Data Mining",
+    "role": "Teaching Assistant",
+    "level": "Master’s",
+    "institution": "Harbin Institute of Technology, Shenzhen",
+    "students": null,
+    "rating": null
+  }
+]

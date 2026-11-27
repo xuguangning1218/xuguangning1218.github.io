@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-11-26",
+    "label": "Guangdong Provincial General Research Grant",
+    "text": " awarded RMB 100,000 for my work as Principal Investigator on directed, multi-relational spatiotemporal graphs.",
+    "page": "research",
+    "anchor": "gx-guangdong-project"
+  },
+  {
+    "date": "2026-11-10",
+    "label": "UIO-SBR",
+    "text": " was accepted as a full paper at SSCI 2027.",
+    "page": "publications",
+    "paper": "dehkharghanian2027uiosbr"
+  },
+  {
+    "date": "2026-07-14",
+    "text": "Served as an instructor at the Workshop on Frontiers in Optimization Methods for Artificial Intelligence at Nanjing University of Posts and Telecommunications and gave the talk “A Data-Driven Pruning Method for Large Foundation Models.”",
+    "reference": "https://m.njupt.edu.cn/2026/0724/c17118a306793/page.htm",
+    "referenceLabel": "Workshop recap"
+  },
+  {
+    "date": "2026-05-29",
+    "text": " was accepted at ICANN 2026.",
+    "label": "GenFT",
+    "page": "publications",
+    "paper": "zhang2025genft"
+  },
+  {
+    "date": "2026-04-21",
+    "text": " awarded HKD 650,000 to support my work as Principal Investigator on multimodal foundation models for business applications.",
+    "label": "RGC Research Matching Grant",
+    "page": "research",
+    "anchor": "gx-rgc-project"
+  },
+  {
+    "date": "2026-04-01",
+    "text": " was accepted to CVPR 2026 Findings.",
+    "label": "TransKV",
+    "page": "publications",
+    "paper": "xu2026transkv"
+  },
+  {
+    "date": "2024-10-28",
+    "text": "Joined Hong Kong Baptist University as a Research Assistant Professor."
+  },
+  {
+    "date": "2024-10-08",
+    "text": " was accepted by IEEE Transactions on Geoscience and Remote Sensing.",
+    "label": "FHDTIE",
+    "page": "publications",
+    "paper": "XU2024FHDTIE"
+  },
+  {
+    "date": "2024-08-20",
+    "text": "Passed my PhD defense at Harbin Institute of Technology, Shenzhen."
+  },
+  {
+    "date": "2024-05-21",
+    "text": "Passed my PhD pre-defense at Harbin Institute of Technology, Shenzhen."
+  }
+]
