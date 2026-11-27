@@ -3,72 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XU Guangning 徐光宁</title>
-  <meta name="description" content="XU Guangning is a Research Assistant Professor at Hong Kong Baptist University. His primary research interest is accelerating inference for large foundation models.">
+  <title>Academic homepage</title>
+  <meta name="description" content="Academic profile, research, publications and news.">
   <link rel="canonical" href="https://xuguangning1218.github.io/">
   <link rel="icon" href="/favicon.ico?v=2">
   <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/site.js"></script>
 </head>
 <body>
 <div id="gx-preview">
-  <header class="gx-header">
+  <header class="gx-header" data-site-header>
     <div class="gx-frame gx-bar">
-      <a class="gx-brand" href="/" aria-current="page" aria-label="XU Guangning home">
-        <span class="gx-brand-icon" aria-hidden="true"><i></i></span>
-        XU Guangning
-      </a>
-      <nav class="gx-nav" aria-label="Main navigation">
-        <a href="/research/">Research</a>
-        <a href="/publications/">Publications</a>
-        <a href="/teaching/">Teaching</a>
-        <a href="/allnews.html">News</a>
-        <a href="/about/">About</a>
-      </nav>
+      <a class="gx-brand" href="/">Home</a>
     </div>
   </header>
 
   <main id="homeid" class="gx-frame">
     <div id="gx-home" data-view="home">
-      <section id="welcome" class="gx-profile" aria-labelledby="gx-name">
-        <div>
-          <div class="gx-name">
-            <h1 id="gx-name">XU Guangning</h1>
-            <span class="gx-cn" lang="zh-Hans">徐光宁</span>
-          </div>
-          <p class="gx-position">Research Assistant Professor</p>
-          <p class="gx-affiliation">Department of Mathematics, Hong Kong Baptist University</p>
-          <p id="about-me" class="gx-intro">My primary research interest is <strong>accelerating inference for large foundation models</strong>, including large language models (LLMs), vision-language models (VLMs), and other multimodal models. My broader research interests include model compression, parameter-efficient fine-tuning, graph neural networks, and spatiotemporal deep learning.</p>
-          <div class="gx-links">
-            <a href="mailto:xuguangning@hkbu.edu.hk" target="_blank" rel="noopener">Email</a>
-            <a href="https://scholar.google.com.hk/citations?user=ZPE_bU8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-            <a href="https://github.com/xuguangning1218" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-        <img class="gx-portrait" src="/images/headshot.jpg" width="143" height="172" alt="Portrait of XU Guangning">
-      </section>
+      <section id="welcome" class="gx-profile" aria-labelledby="gx-name"></section>
       <section class="gx-section" aria-labelledby="gx-latest-pubs">
-        <div class="gx-section-title">
-          <h2 id="gx-latest-pubs">Latest Publications</h2>
-          <a href="/publications/">View all publications <span aria-hidden="true">↗</span></a>
-        </div>
+        <div class="gx-section-title" data-section-title="publications"></div>
         <div data-list="latest-papers"></div>
       </section>
       <section id="newsid" class="gx-section" aria-labelledby="gx-latest-news">
-        <div class="gx-section-title">
-          <h2 id="gx-latest-news">Latest News</h2>
-          <a href="/allnews.html">View all news <span aria-hidden="true">↗</span></a>
-        </div>
+        <div class="gx-section-title" data-section-title="news"></div>
         <ul class="gx-list" data-list="latest-news"></ul>
       </section>
-      <noscript><p class="gx-content-note">Enable JavaScript to view the lists on this page.</p></noscript>
+      <noscript><p class="gx-content-note">Enable JavaScript to view this page.</p></noscript>
     </div>
   </main>
 
   <footer id="footer" class="gx-footer">
     <div class="gx-frame">
-      <span>XU Guangning · Department of Mathematics, HKBU</span>
-      <span>FSC1004 · Kowloon Tong, Hong Kong</span>
+      <span data-site-footer></span>
+      <span data-site-location></span>
     </div>
   </footer>
 </div>

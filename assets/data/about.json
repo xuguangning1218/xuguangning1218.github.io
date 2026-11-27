@@ -1,0 +1,83 @@
+{
+  "education": {
+    "heading": "Education",
+    "entries": [
+      {
+        "title": "PhD in Computer Science",
+        "dates": "2024",
+        "institution": "Harbin Institute of Technology, Shenzhen",
+        "description": "Supervised by Prof. Yunming Ye."
+      },
+      {
+        "title": "MEng in Computer Science",
+        "dates": "2020",
+        "institution": "Harbin Institute of Technology, Shenzhen",
+        "description": "Supervised by Prof. Yunming Ye."
+      },
+      {
+        "title": "BEng in Software Engineering",
+        "dates": "2013",
+        "institution": "Jinggangshan University"
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Work Experience",
+    "entries": [
+      {
+        "title": "Research Assistant Professor",
+        "dates": "Since October 2024",
+        "institution": "Hong Kong Baptist University",
+        "description": "Researches efficient foundation models with a focus on LLM inference acceleration and teaches at HKBU."
+      },
+      {
+        "title": "Research Assistant",
+        "dates": "2023–2024",
+        "institution": "The University of Hong Kong",
+        "description": "Supervised by Prof. Michael K. Ng. Incorporated tensor algebra into graph neural networks."
+      },
+      {
+        "title": "LLM Research Intern",
+        "dates": "2023",
+        "institution": "TCL Corporate Research, Hong Kong",
+        "description": "Built an internal dataset of TCL repair records and fine-tuned a multimodal foundation model for TCL's business needs."
+      },
+      {
+        "title": "Java Application Developer",
+        "dates": "2013–2014",
+        "institution": "IBM, Global Delivery Center, Shenzhen",
+        "description": "Developed Java applications supporting Cathay Pacific in Hong Kong."
+      }
+    ]
+  },
+  "service": {
+    "heading": "Academic Service & Honors",
+    "groups": [
+      {
+        "heading": "Conference Reviewing",
+        "records": [
+          { "year": "2026", "items": ["ECCV", "ICANN"] },
+          { "year": "2025", "items": ["IJCNN"] },
+          { "year": "2023", "items": ["ACM Multimedia", "ICASSP"] }
+        ]
+      },
+      {
+        "heading": "Journal Reviewing",
+        "records": [
+          { "year": "2026", "items": ["Advances in Space Research", "Atmospheric Research", "Expert Systems with Applications", "Information Processing & Management"] },
+          { "year": "2024", "items": ["Journal of Scientific Computing"] },
+          { "year": "2023", "items": ["Neural Networks"] }
+        ]
+      },
+      {
+        "heading": "Honors",
+        "records": [
+          { "dates": "2020–2024", "items": ["Doctoral Scholarship, Harbin Institute of Technology, Shenzhen"] },
+          { "dates": "2021–2022", "items": ["Outstanding Student Cadre, Harbin Institute of Technology, Shenzhen", "Sailvan Scholarship"] },
+          { "dates": "2020–2021", "items": ["Outstanding Student, Harbin Institute of Technology, Shenzhen"] },
+          { "dates": "2018–2020", "items": ["First-Class Scholarship, Harbin Institute of Technology, Shenzhen"] }
+        ]
+      }
+    ]
+  }
+}

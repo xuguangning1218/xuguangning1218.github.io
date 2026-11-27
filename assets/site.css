@@ -57,10 +57,8 @@ body { margin: 0; }
 #gx-preview .gx-work:last-child { border-bottom: none; }
 #gx-preview .gx-figure { align-self: start; aspect-ratio: 1.8; display: grid; min-width: 0; place-items: center; background: #fff; border: 1px solid var(--gx-rule); border-radius: 8px; padding: 5px; overflow: hidden; }
 #gx-preview .gx-figure img { display: block; max-inline-size: 100%; max-block-size: 90px; object-fit: contain; }
-#gx-preview .gx-figure--document { background: var(--gx-soft); }
-#gx-preview .gx-document-preview { position: relative; display: block; width: 34px; height: 43px; border: 1.5px solid var(--gx-accent); border-radius: 3px; background: var(--gx-bg); }
-#gx-preview .gx-document-preview::before { content: ""; position: absolute; top: -1px; right: -1px; width: 11px; height: 11px; border: solid var(--gx-accent); border-width: 0 0 1px 1px; background: linear-gradient(45deg, var(--gx-bg) 46%, var(--gx-accent) 47% 54%, var(--gx-soft) 55%); }
-#gx-preview .gx-document-rule { position: absolute; inset: 16px 7px auto; height: 1.5px; color: var(--gx-accent); background: currentColor; box-shadow: 0 6px currentColor, 0 12px currentColor; }
+#gx-preview .gx-figure--document { padding: 0; }
+#gx-preview .gx-figure--document img { width: 100%; max-block-size: none; }
 #gx-preview .gx-work-body { min-width: 0; }
 #gx-preview .gx-work h3 { margin-bottom: 3px; }
 #gx-preview .gx-work .gx-meta { font-size: 12.5px; font-weight: 700; color: var(--gx-accent); }

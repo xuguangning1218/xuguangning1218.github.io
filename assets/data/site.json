@@ -1,0 +1,22 @@
+{
+  "name": "XU Guangning",
+  "chineseName": "徐光宁",
+  "publicationName": "Guangning Xu",
+  "position": "Research Assistant Professor",
+  "affiliation": "Department of Mathematics, Hong Kong Baptist University",
+  "footerAffiliation": "Department of Mathematics, HKBU",
+  "location": "FSC1004 · Kowloon Tong, Hong Kong",
+  "links": [
+    { "label": "Email", "href": "mailto:xuguangning@hkbu.edu.hk" },
+    { "label": "Google Scholar", "href": "https://scholar.google.com.hk/citations?user=ZPE_bU8AAAAJ" },
+    { "label": "GitHub", "href": "https://github.com/xuguangning1218" }
+  ],
+  "descriptions": {
+    "home": "Academic homepage of XU Guangning, a Research Assistant Professor at Hong Kong Baptist University working on inference acceleration for large foundation models.",
+    "research": "Research directions, grants, and patents of XU Guangning, including large foundation models, graph neural networks, and spatiotemporal deep learning.",
+    "publications": "Publications by XU Guangning, organized by year with method figures, paper links, code, and BibTeX.",
+    "teaching": "Courses taught and teaching assistantships by XU Guangning.",
+    "news": "Research, teaching, and professional news from XU Guangning.",
+    "about": "Education, work experience, academic service, and honors of XU Guangning."
+  }
+}

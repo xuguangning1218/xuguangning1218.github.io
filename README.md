@@ -10,24 +10,27 @@ Thanks to [sbryngelson and the Academic Website Template contributors](https://g
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-首页和列表从 JSON 读取内容，通过本地服务预览即可。在终端按 `Ctrl+C` 停止服务。
+各页面从 `assets/data/` 读取内容。修改 JSON 后保存并刷新浏览器即可。在终端按 `Ctrl+C` 停止服务。
 
 ## 文件位置
 
-| 要更新的内容 | 编辑位置 |
+| 要更新的内容 | 数据文件 |
 | --- | --- |
-| 首页姓名、职位、机构、个人照片、简介和社交链接 | `index.html`，照片在 `images/` |
-| 研究方向的文字、资助简介和专利 | `research/index.html` |
-| 论文和引用信息 | `assets/data/publications.json`，论文列表页是 `publications/index.html` |
-| 新闻 | `assets/data/news.json`，新闻列表页是 `allnews.html` |
-| 授课记录和教学评价 | `assets/data/teaching.json`，教学页是 `teaching/index.html` |
-| 个人经历和学术服务 | `about/index.html` |
-| 全站样式、数据渲染和分页 | `assets/site.css`、`assets/site.js` |
+| 全站共用的姓名、职位、机构、联系方式、页脚及页面摘要 | `assets/data/site.json` |
+| 首页简介、头像及首页列表标题 | `assets/data/home.json` |
+| 研究方向、资助和专利 | `assets/data/research.json` |
+| 论文、配图路径、会议、录用时间和引用 | `assets/data/publications.json` |
+| 授课记录和教学评价 | `assets/data/teaching.json` |
+| 新闻日期、正文和链接 | `assets/data/news.json` |
+| 教育经历、工作经历、审稿和荣誉 | `assets/data/about.json` |
+
+页面结构与路由在现有 HTML 中维护。所有页面共用 `assets/header.html`，新增或调整导航项时在这里编辑，链接的 `data-page` 与目标页的 `data-view` 对应，用于高亮当前页。共用样式在 `assets/site.css`，数据读取和分页在 `assets/site.js`，首页、Research 和 About 的内容渲染在 `assets/page-content.js`。
 
 ## 更新个人资料、资助和专利
 
-- 首页内容在 `index.html`。更换照片时把图片放进 `images/`，再更新照片的 `src` 路径及 `alt`。个人经历和学术服务在 `about/index.html` 的相应小节编辑。
-- 在 `research/index.html` 按项目标题定位现有资助，填写简介。添加资助或专利时，可沿用同一小节中现有条目的 HTML 结构。专利条目可以填写专利号、简要说明和公开号页面链接。已经被新闻引用的项目应保留原有 `id`，以便旧链接继续有效。
+- 在 `home.json` 的 `intro` 中编辑简介。要加粗的段落片段可设置 `"emphasis": true`。更换头像时把图片放进 `images/`，更新 `portrait.src` 和 `portrait.alt`，并填写图片尺寸。
+- 在 `research.json` 的 `directions.entries`、`grants.entries` 或 `patents.entries` 增加条目。研究方向的 `topic` 与论文中的 `topic` 对应。已被新闻引用的资助项目应保留原有 `id`。专利中填写申请号、公开号和 `href`，页面会将公开记录链接放在条目末尾。
+- 在 `about.json` 的 `education.entries` 和 `experience.entries` 更新经历。审稿和荣誉在 `service.groups` 分组管理。每个年份或时间段对应一条记录，该组的会议、期刊或荣誉分别写进 `items`。
 
 ## 新增或更新论文
 
@@ -38,9 +41,16 @@ python -m http.server 8000 --bind 127.0.0.1
   "id": "dehkharghanian2027uiosbr",
   "title": "User Intention Oriented Session-Based Recommendation via Review–Explore Balancing",
   "authors": "Helena Dehkharghanian, Guangning Xu, Liping Jing, Michael Kwok-Po Ng",
-  "year": "2026",
-  "date": "2026-11-10",
-  "venue": "SSCI 2027",
+  "venue": "SSCI",
+  "conference": {
+    "year": "2027",
+    "startDate": "2027-02-14",
+    "endDate": "2027-02-17"
+  },
+  "acceptance": {
+    "year": "2026",
+    "announcementDate": "2026-11-10"
+  },
   "kind": "conference",
   "topic": "graphs",
   "short": "UIO-SBR",
@@ -52,14 +62,17 @@ python -m http.server 8000 --bind 127.0.0.1
 }
 ```
 
-- `year` 是页面上显示的年份。需要细排同一年的论文时，可另填 `date`，例如 `"2026-09"` 或 `"2026-09-17"`。录用论文可以先填写 `"status": "Accepted"`，论文上线后再更新状态和链接。BibTeX 中的年份与出版社推荐引用一致。
-- `kind` 写 `journal` 或 `conference`。`topic` 选择 `efficient`、`graphs`、`spatiotemporal` 或 `nlp`，分别对应 Research 的高效基础模型、图学习、时空学习和早期自然语言处理研究。
-- `paper`、`code`、`slides` 和 `talk` 可按实际情况填写。没有链接的字段可省略或留空。模型图放在 `models/`，`image` 填 `/models/TransKV.png` 这类路径，大小写与文件名一致。`image` 留空时显示论文缩略图占位。
+- **期刊论文**使用 `"kind": "journal"`，`year` 填发表年份，`date` 可填更具体的发表时间，例如 `"2024-09"`。
+- **会议论文**使用 `"kind": "conference"`。`venue` 填会议简称，`conference.year` 填举办年份，`startDate` 和 `endDate` 填官方日程。会议分轨可以填 `conference.track`，例如 `"Findings"`。`conference.source` 可保存官方日程链接。
+- **录用时间**写在 `acceptance`。`year` 是 Publications 归类用的年份，确认收到通知的日期后可补 `date`，已知的通知时刻可按原记录填 `time`。`announcementDate` 是网站公布录用的日期，`source` 可记录链接或来源说明。页面只显示年份，具体日期用于同一年内排序，优先使用录用日期，其次用公告日或会议日期。
+- **引用**保存在 `bib`，Cite 按该字段显示。BibTeX 年份以出版社推荐引用为准。已有的完整摘要和通讯作者资料分别存于 `abstract` 和 `correspondingAuthors`，页面简介用 `summary`。
+- `topic` 选择 `efficient`、`graphs`、`spatiotemporal` 或 `nlp`，分别对应 Research 的高效基础模型、图学习、时空学习和早期自然语言处理研究。
+- `paper`、`code`、`slides` 和 `talk` 可按实际情况填写。没有链接的字段可省略或留空。论文配图放在 `publications/figures/`，`image` 填 `/publications/figures/TransKV.png` 这类路径，大小写与文件名一致。`image` 留空时显示论文缩略图占位。
 - 首页自动取排序靠前的三篇。Research 使用同一份数据按主题列出论文。
 
 ### 更换已发布论文的模型图
 
-把新图放到 `models/`，例如 `models/TransKV-v2.png`。在 `assets/data/publications.json` 里找到 `id` 为 `xu2026transkv` 的条目，将 `image` 改为 `"/models/TransKV-v2.png"`。保存后刷新本地页面，首页和 Publications 会读取同一张图。
+把新图放到 `publications/figures/`，例如 `publications/figures/TransKV-v2.png`。在 `assets/data/publications.json` 里找到 `id` 为 `xu2026transkv` 的条目，将 `image` 改为 `"/publications/figures/TransKV-v2.png"`。保存后刷新本地页面，首页和 Publications 会读取同一张图。
 
 ## 新增新闻
 
@@ -75,7 +88,7 @@ python -m http.server 8000 --bind 127.0.0.1
 }
 ```
 
-纯文字新闻填写 `date` 和 `text` 即可。链接论文时，把链接文字放在 `label`，将论文的 `id` 填到 `paper`，`text` 接在链接文字后。链接研究项目时，用 `"page": "research"` 和项目在 HTML 中的 `anchor`，锚点值省略开头的 `#`。外部公告可以用 `reference` 和 `referenceLabel` 补充。首页自动显示最新三条，News 页按日期倒序分页。
+纯文字新闻填写 `date` 和 `text` 即可，`date` 记录消息发布日。链接论文时，把链接文字放在 `label`，将论文的 `id` 填到 `paper`，`text` 接在链接文字后。链接研究项目时，用 `"page": "research"`，将 `research.json` 中项目的 `id` 填到 `anchor`。外部公告可以用 `reference` 和 `referenceLabel` 补充。首页自动显示最新三条，News 页按日期倒序分页。
 
 ## 更新授课与教学评价
 
@@ -97,7 +110,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 提交和部署
 
-编辑 JSON 时保留数组结构，新增项之间用逗号分隔，最后一项后不加逗号。提交前在本地检查更新后的页面和链接，并用 `git diff` 确认改动。
+编辑时沿用各文件现有的 JSON 结构，新增项之间用逗号分隔。提交前在本地检查更新后的页面和链接，并用 `git diff` 确认改动。
 
 ```powershell
 git add assets/data/publications.json

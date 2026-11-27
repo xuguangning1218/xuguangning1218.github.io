@@ -1,0 +1,91 @@
+{
+  "directions": {
+    "heading": "Research Directions",
+    "entries": [
+      {
+        "title": "LLM Inference Acceleration & Efficient Foundation Models",
+        "description": "Generating each new token requires computation and memory. My current research asks which parts of a language model can be made cheaper at inference time while preserving the capabilities users need. One approach is to measure how attention behaves on real inputs and use those measurements to guide structural pruning. Related work on parameter-efficient fine-tuning studies how to reuse structure in pretrained weights so that adapting a model to a new task requires fewer trainable parameters.",
+        "topic": "efficient",
+        "papersLabel": "Papers on efficient foundation models"
+      },
+      {
+        "title": "Graph Learning & Recommendation",
+        "description": "Graphs describe which objects are connected and what those connections mean. In session-based recommendation, a user's repeated interactions and the positions of items in a session provide different clues about what they may want next. I study how to encode those clues with graph neural networks and balance recommendations between familiar and new items. My related work examines how graph models handle multiple relationship types, how graphs assembled from different views can be combined, and how these models generalize.",
+        "topic": "graphs",
+        "papersLabel": "Papers on graph learning and recommendation"
+      },
+      {
+        "title": "Spatiotemporal Deep Learning",
+        "description": "Weather at one location depends on both nearby conditions and changes farther away, and those dependencies evolve over time. My earlier work develops methods to learn local and long-range patterns, combine different observations such as satellite imagery and meteorological variables, and account for the spherical geometry of global forecasts. Applications include precipitation nowcasting, temperature and multi-variable weather prediction, and estimating the track and intensity of tropical cyclones.",
+        "topic": "spatiotemporal",
+        "papersLabel": "Papers on spatiotemporal deep learning"
+      },
+      {
+        "title": "Earlier Work in Natural Language Processing",
+        "description": "Short texts can imply a stance or describe an event with very little context. My earlier collaborative work investigates how to extract those signals when few labelled examples are available. It explores data augmentation for zero-shot stance detection, neural production systems for social media text, and the use of external knowledge in few-shot event detection.",
+        "topic": "nlp",
+        "papersLabel": "Papers on natural language processing"
+      }
+    ]
+  },
+  "grants": {
+    "heading": "Grants",
+    "entries": [
+      {
+        "id": "gx-guangdong-project",
+        "title": "Algorithms for Forecasting Directed Multi-Relational Spatiotemporal Attributed Graphs with Hermitian Tensors",
+        "year": "2026",
+        "program": "Guangdong Provincial General Research Grant",
+        "role": "Principal Investigator",
+        "funding": "RMB 100,000",
+        "description": "This project uses complex Hermitian tensors to extend spectral methods to directed, multi-relational spatiotemporal graphs. It models how events evolve over time and how the strengths of their relationships change."
+      },
+      {
+        "id": "gx-rgc-project",
+        "title": "Large Language & Vision Model for Business Solutions",
+        "year": "2026",
+        "program": "RGC Research Matching Grant",
+        "role": "Principal Investigator",
+        "funding": "HKD 650,000",
+        "description": "Develops multimodal foundation models for business applications."
+      },
+      {
+        "title": "Concept Learning Theory and Key Technology Research of Large Models",
+        "year": "2025",
+        "program": "National Key R&D Program",
+        "role": "Participant",
+        "funding": "RMB 3,000,000 total project funding",
+        "description": "Inspired by how people learn and transfer concepts, this project develops methods that help large models represent and update concepts over time and explain how those concepts connect inputs to outputs."
+      }
+    ]
+  },
+  "patents": {
+    "heading": "Patents",
+    "entries": [
+      {
+        "title": "Aerosol Concentration Forecasting",
+        "filingYear": "2022",
+        "number": "ZL 2022 1 0598131.9",
+        "publicationNumber": "CN114936700B",
+        "href": "https://patents.google.com/patent/CN114936700B/zh",
+        "description": "Trains a neural network on consecutive maps of aerosol concentration to forecast how concentrations change across space and time."
+      },
+      {
+        "title": "Wind Field Prediction",
+        "filingYear": "2022",
+        "number": "ZL 2022 1 0598158.8",
+        "publicationNumber": "CN114970855B",
+        "href": "https://patents.google.com/patent/CN114970855B/zh",
+        "description": "Uses an encoder–decoder trained on sequences of wind-speed maps to predict future wind fields."
+      },
+      {
+        "title": "Temperature Profile Prediction",
+        "filingYear": "2022",
+        "number": "ZL 2022 1 0597544.5",
+        "publicationNumber": "CN114997490B",
+        "href": "https://patents.google.com/patent/CN114997490B/en",
+        "description": "Uses attention over vertical levels and spatiotemporal convolutions to forecast atmospheric temperature profiles across pressure levels."
+      }
+    ]
+  }
+}

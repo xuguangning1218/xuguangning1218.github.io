@@ -1,0 +1,23 @@
+{
+  "intro": [
+    { "text": "My primary research interest is " },
+    { "text": "accelerating inference for large foundation models", "emphasis": true },
+    { "text": ", including large language models (LLMs), vision-language models (VLMs), and other multimodal models. My broader research interests include model compression, parameter-efficient fine-tuning, graph neural networks, and spatiotemporal deep learning." }
+  ],
+  "portrait": {
+    "src": "/images/headshot.jpg",
+    "alt": "Portrait of XU Guangning",
+    "width": 143,
+    "height": 172
+  },
+  "publications": {
+    "title": "Latest Publications",
+    "linkLabel": "View all publications",
+    "href": "/publications/"
+  },
+  "news": {
+    "title": "Latest News",
+    "linkLabel": "View all news",
+    "href": "/allnews.html"
+  }
+}

@@ -3,28 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | XU Guangning</title>
-  <meta name="description" content="Research directions, grants, and patents of XU Guangning, including LLM inference acceleration, graph neural networks, and spatiotemporal deep learning.">
+  <title>Research</title>
+  <meta name="description" content="Research directions, grants, and patents.">
   <link rel="canonical" href="https://xuguangning1218.github.io/research/">
   <link rel="icon" href="/favicon.ico?v=2">
   <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/site.js"></script>
 </head>
 <body>
 <div id="gx-preview">
-  <header class="gx-header">
+  <header class="gx-header" data-site-header>
     <div class="gx-frame gx-bar">
-      <a class="gx-brand" href="/" aria-label="XU Guangning home">
-        <span class="gx-brand-icon" aria-hidden="true"><i></i></span>
-        XU Guangning
-      </a>
-      <nav class="gx-nav" aria-label="Main navigation">
-        <a href="/research/" aria-current="page">Research</a>
-        <a href="/publications/">Publications</a>
-        <a href="/teaching/">Teaching</a>
-        <a href="/allnews.html">News</a>
-        <a href="/about/">About</a>
-      </nav>
+      <a class="gx-brand" href="/">Home</a>
     </div>
   </header>
 
@@ -32,37 +22,8 @@
     <div id="gx-research" data-view="research">
       <h1 class="gx-page-label">Research</h1>
       <section id="research">
-        <h2>Research Directions</h2>
-        <div class="gx-details-list">
-          <article class="gx-topic">
-            <h3>LLM Inference Acceleration &amp; Efficient Foundation Models</h3>
-            <p class="gx-topic-description">Generating each new token requires computation and memory. My current research asks which parts of a language model can be made cheaper at inference time while preserving the capabilities users need. One approach is to measure how attention behaves on real inputs and use those measurements to guide structural pruning. Related work on parameter-efficient fine-tuning studies how to reuse structure in pretrained weights so that adapting a model to a new task requires fewer trainable parameters.</p>
-            <div class="gx-topic-results">
-              <div class="gx-paged-results" data-topic="efficient" aria-label="Papers on efficient foundation models"></div>
-            </div>
-          </article>
-          <article class="gx-topic">
-            <h3>Graph Learning &amp; Recommendation</h3>
-            <p class="gx-topic-description">Graphs describe which objects are connected and what those connections mean. In session-based recommendation, a user's repeated interactions and the positions of items in a session provide different clues about what they may want next. I study how to encode those clues with graph neural networks and balance recommendations between familiar and new items. My related work examines how graph models handle multiple relationship types, how graphs assembled from different views can be combined, and how these models generalize.</p>
-            <div class="gx-topic-results">
-              <div class="gx-paged-results" data-topic="graphs" aria-label="Papers on graph learning and recommendation"></div>
-            </div>
-          </article>
-          <article class="gx-topic">
-            <h3>Spatiotemporal Deep Learning</h3>
-            <p class="gx-topic-description">Weather at one location depends on both nearby conditions and changes farther away, and those dependencies evolve over time. My earlier work develops methods to learn local and long-range patterns, combine different observations such as satellite imagery and meteorological variables, and account for the spherical geometry of global forecasts. Applications include precipitation nowcasting, temperature and multi-variable weather prediction, and estimating the track and intensity of tropical cyclones.</p>
-            <div class="gx-topic-results">
-              <div class="gx-paged-results" data-topic="spatiotemporal" aria-label="Papers on spatiotemporal deep learning"></div>
-            </div>
-          </article>
-          <article class="gx-topic">
-            <h3>Earlier Work in Natural Language Processing</h3>
-            <p class="gx-topic-description">Short texts can imply a stance or describe an event with very little context. My earlier collaborative work investigates how to extract those signals when few labelled examples are available. It explores data augmentation for zero-shot stance detection, neural production systems for social media text, and the use of external knowledge in few-shot event detection.</p>
-            <div class="gx-topic-results">
-              <div class="gx-paged-results" data-topic="nlp" aria-label="Papers on natural language processing"></div>
-            </div>
-          </article>
-        </div>
+        <h2></h2>
+        <div class="gx-details-list"></div>
       </section>
       <template id="gx-topic-pager">
         <nav class="gx-pager">
@@ -71,54 +32,22 @@
           <button type="button" data-step="1">Next</button>
         </nav>
       </template>
-      <section>
-        <h2 class="gx-heading--spaced">Grants</h2>
-        <div class="gx-details-list">
-          <article id="gx-guangdong-project">
-            <h3>Key Algorithms for Forecasting Directed Multi-Relational Spatiotemporal Attributed Graphs with Hermitian Tensors</h3>
-            <p>2026 · Guangdong Provincial General Research Grant · Principal Investigator · RMB 100,000</p>
-            <p>This project uses complex Hermitian tensors to extend spectral methods to directed, multi-relational spatiotemporal graphs. It models how events evolve over time and how the strengths of their relationships change.</p>
-          </article>
-          <article id="gx-rgc-project">
-            <h3>Large Language &amp; Vision Model for Business Solutions</h3>
-            <p>2026 · RGC Research Matching Grant · Principal Investigator · HKD 650,000</p>
-            <p>Develops multimodal foundation models for business applications.</p>
-          </article>
-          <article>
-            <h3>Concept Learning Theory and Key Technology Research of Large Models</h3>
-            <p>2025 · National Key R&amp;D Program · Participant · RMB 3,000,000 total project funding</p>
-            <p>Inspired by how people learn and transfer concepts, this project develops methods that help large models represent and update concepts over time and explain how those concepts connect inputs to outputs.</p>
-          </article>
-        </div>
+      <section data-section="grants">
+        <h2 class="gx-heading--spaced"></h2>
+        <div class="gx-details-list"></div>
       </section>
-      <section class="gx-section">
-        <h2>Patents</h2>
-        <ul class="gx-list gx-details-list">
-          <li>
-            <h3>Aerosol Concentration Forecasting</h3>
-            <p>Filed 2022 · ZL 2022 1 0598131.9 · <a href="https://patents.google.com/patent/CN114936700B/zh" target="_blank" rel="noopener">Patent record · CN114936700B</a></p>
-            <p>Trains a neural network on consecutive maps of aerosol concentration to forecast how concentrations change across space and time.</p>
-          </li>
-          <li>
-            <h3>Wind Field Prediction</h3>
-            <p>Filed 2022 · ZL 2022 1 0598158.8 · <a href="https://patents.google.com/patent/CN114970855B/zh" target="_blank" rel="noopener">Patent record · CN114970855B</a></p>
-            <p>Uses an encoder–decoder trained on sequences of wind-speed maps to predict future wind fields.</p>
-          </li>
-          <li>
-            <h3>Temperature Profile Prediction</h3>
-            <p>Filed 2022 · ZL 2022 1 0597544.5 · <a href="https://patents.google.com/patent/CN114997490B/en" target="_blank" rel="noopener">Patent record · CN114997490B</a></p>
-            <p>Uses attention over vertical levels and spatiotemporal convolutions to forecast atmospheric temperature profiles across pressure levels.</p>
-          </li>
-        </ul>
+      <section class="gx-section" data-section="patents">
+        <h2></h2>
+        <ul class="gx-list gx-details-list"></ul>
       </section>
-      <noscript><p class="gx-content-note">Enable JavaScript to view the lists on this page.</p></noscript>
+      <noscript><p class="gx-content-note">Enable JavaScript to view this page.</p></noscript>
     </div>
   </main>
 
   <footer id="footer" class="gx-footer">
     <div class="gx-frame">
-      <span>XU Guangning · Department of Mathematics, HKBU</span>
-      <span>FSC1004 · Kowloon Tong, Hong Kong</span>
+      <span data-site-footer></span>
+      <span data-site-location></span>
     </div>
   </footer>
 </div>

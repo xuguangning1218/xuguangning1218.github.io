@@ -1,7 +1,10 @@
+import { element, externalLink, renderAbout, renderHome, renderResearch } from './page-content.js';
+
 (() => {
   'use strict';
 
-  if (window.location.hostname === 'xuguangning1218.github.io') {
+  const view = document.querySelector('#gx-preview main [data-view]');
+  if (view && window.location.hostname === 'xuguangning1218.github.io') {
     const measurementId = 'G-TEEXQM742D';
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -16,7 +19,13 @@
     document.head.append(analytics);
   }
 
-  const view = document.querySelector('#gx-preview main [data-view]');
+  const headerReady = loadHeader().catch((error) => {
+    console.error('Could not load navigation', error);
+  });
+  const site = readData('site', 'object');
+  site.then(renderSite).catch((error) => {
+    console.error('Could not load site information', error);
+  });
   if (!view) return;
 
   const list = (name) => view.querySelector('[data-list="' + name + '"]');
@@ -36,19 +45,36 @@
     timeZone: 'UTC'
   });
 
-  function element(tag, className, text) {
-    const item = document.createElement(tag);
-    if (className) item.className = className;
-    if (text != null) item.textContent = text;
-    return item;
+  async function loadHeader() {
+    const header = document.querySelector('[data-site-header]');
+    if (!header) return;
+
+    const response = await fetch('/assets/header.html');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    header.innerHTML = await response.text();
+
+    const page = view?.dataset.view;
+    const activeLink = [...header.querySelectorAll('nav a[data-page]')]
+      .find((link) => link.dataset.page === page);
+    activeLink?.setAttribute('aria-current', 'page');
   }
 
-  function externalLink(label, url) {
-    const link = element('a', '', label);
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    return link;
+  async function renderSite(profile) {
+    document.querySelector('[data-site-footer]').textContent = [profile.name, profile.footerAffiliation].filter(Boolean).join(' · ');
+    document.querySelector('[data-site-location]').textContent = profile.location;
+
+    const page = view?.dataset.view;
+    const fullName = [profile.name, profile.chineseName].filter(Boolean).join(' ');
+    document.title = page === 'home' ? fullName : document.title + ' | ' + profile.name;
+    const description = document.querySelector('meta[name="description"]');
+    if (description && profile.descriptions?.[page]) description.content = profile.descriptions[page];
+
+    await headerReady;
+    const brand = document.querySelector('[data-site-brand]');
+    if (brand) {
+      brand.querySelector('[data-site-name]').textContent = profile.name;
+      brand.setAttribute('aria-label', profile.name + ' home');
+    }
   }
 
   function pageLink(label, page, anchor) {
@@ -62,30 +88,46 @@
     return element(tag, 'gx-content-note', text);
   }
 
-  async function populate(targets, dataset, render) {
+  async function readData(dataset, type) {
+    const response = await fetch('/assets/data/' + dataset + '.json');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const valid = type === 'object'
+      ? data && typeof data === 'object' && !Array.isArray(data)
+      : Array.isArray(data);
+    if (!valid) throw new Error('Unexpected data format: ' + dataset);
+    return data;
+  }
+
+  async function populate(targets, dataset, render, type = 'list') {
     const availableTargets = targets.filter(Boolean);
     if (!availableTargets.length) return;
 
     try {
-      const response = await fetch('/assets/data/' + dataset + '.json');
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const entries = await response.json();
-      if (!Array.isArray(entries)) throw new Error('Expected an array of entries');
-      render(entries);
+      await render(await readData(dataset, type));
     } catch (error) {
       for (const target of availableTargets) {
         const notice = message(target, 'Could not load ' + dataset + '. Please try again later.');
         notice.setAttribute('role', 'status');
-        target.replaceChildren(notice);
+        if (target === view) target.prepend(notice);
+        else target.replaceChildren(notice);
       }
       console.error('Could not load ' + dataset, error);
     }
   }
 
+  function paperYear(paper) {
+    return String(paper.acceptance?.year || paper.year || paper.conference?.year || '');
+  }
+
+  function paperDate(paper) {
+    return paper.acceptance?.date || paper.acceptance?.announcementDate || paper.date
+      || paper.conference?.startDate || paperYear(paper);
+  }
+
   function sortPapers(papers) {
     return [...papers].sort((left, right) =>
-      Number(right.year) - Number(left.year) ||
-      String(right.date || right.year).localeCompare(String(left.date || left.year))
+      Number(paperYear(right)) - Number(paperYear(left)) || paperDate(right).localeCompare(paperDate(left))
     );
   }
 
@@ -138,37 +180,44 @@
 
   function paperMeta(paper, className) {
     const meta = element('p', className);
-    const year = element('time', '', paper.year);
-    year.dateTime = paper.year;
-    meta.append(document.createTextNode(paper.venue + ' · '), year);
-    if (paper.status) meta.append(document.createTextNode(' · ' + paper.status));
+    const venue = [paper.venue, paper.conference?.year, paper.conference?.track].filter(Boolean).join(' ');
+    const accepted = Boolean(paper.acceptance?.year);
+    const year = paperYear(paper);
+    meta.textContent = venue;
+    if (year) {
+      const yearLabel = element('time', '', year);
+      yearLabel.dateTime = year;
+      meta.append(document.createTextNode(accepted ? ' · Accepted ' : ' · '), yearLabel);
+    }
+    if (paper.status && !(accepted && paper.status === 'Accepted')) {
+      meta.append(document.createTextNode(' · ' + paper.status));
+    }
     return meta;
   }
 
   function paperFigure(paper, compact) {
     const figure = element('figure', 'gx-figure');
+    const image = element('img');
+    image.loading = compact ? 'eager' : 'lazy';
     const showPlaceholder = () => {
       figure.classList.add('gx-figure--document');
       figure.setAttribute('aria-hidden', 'true');
-      const documentPreview = element('span', 'gx-document-preview');
-      documentPreview.append(element('span', 'gx-document-rule'));
-      figure.replaceChildren(documentPreview);
+      image.alt = '';
+      image.src = '/assets/paper-placeholder.png';
     };
 
     if (paper.image) {
-      const image = element('img');
       image.alt = 'Method figure for ' + (paper.short || paper.title);
-      image.loading = compact ? 'eager' : 'lazy';
       image.addEventListener('error', showPlaceholder, { once: true });
       image.src = paper.image;
-      figure.append(image);
     } else {
       showPlaceholder();
     }
+    figure.append(image);
     return figure;
   }
 
-  function paperCard(paper, compact, legacyAnchor) {
+  function paperCard(paper, compact, legacyAnchor, publicationName) {
     const row = element('article', 'gx-work');
     if (!compact) row.id = paper.id;
 
@@ -183,9 +232,9 @@
     body.append(element('h3', '', paper.title), paperMeta(paper, 'gx-meta'));
     if (!compact) {
       const authors = element('p', 'gx-authors');
-      const parts = paper.authors.split('Guangning Xu');
+      const parts = publicationName ? paper.authors.split(publicationName) : [paper.authors];
       parts.forEach((part, index) => {
-        if (index > 0) authors.append(element('strong', '', 'Guangning Xu'));
+        if (index > 0) authors.append(element('strong', '', publicationName));
         authors.append(document.createTextNode(part));
       });
       body.append(authors);
@@ -195,27 +244,33 @@
     return row;
   }
 
-  function renderPublications(target, papers) {
+  function renderPublications(target, papers, publicationName) {
     const yearGroups = new Map();
     const legacyAnchors = new Set(['journal', 'conference']);
     for (const paper of sortPapers(papers)) {
-      if (!yearGroups.has(paper.year)) {
+      const year = paperYear(paper);
+      if (!yearGroups.has(year)) {
         const group = element('section', 'gx-year-group');
-        const heading = element('h2', 'gx-year-label', paper.year);
+        const heading = element('h2', 'gx-year-label', year || 'Year pending');
         const cards = element('div', 'gx-year-papers');
-        heading.id = 'gx-year-' + paper.year;
+        heading.id = 'gx-year-' + (year || 'pending');
         group.setAttribute('aria-labelledby', heading.id);
         group.append(heading, cards);
-        yearGroups.set(paper.year, { group, cards });
+        yearGroups.set(year, { group, cards });
       }
       const anchor = legacyAnchors.delete(paper.kind) ? paper.kind : undefined;
-      yearGroups.get(paper.year).cards.append(paperCard(paper, false, anchor));
+      yearGroups.get(year).cards.append(paperCard(paper, false, anchor, publicationName));
     }
 
     const groups = [...yearGroups.values()].map(({ group }) => group);
     target.replaceChildren(...(groups.length ? groups : [message(target, 'No publications yet.')]));
 
-    // A direct link can reach the page before its publication cards are loaded.
+    scrollToHash(target);
+  }
+
+  async function scrollToHash(target) {
+    // The shared header can change the target's position while it loads.
+    await headerReady;
     if (!window.location.hash) return;
     let id;
     try {
@@ -332,7 +387,7 @@
   function setupResearch() {
     const targets = [...view.querySelectorAll('[data-topic]')];
     const template = view.querySelector('#gx-topic-pager');
-    populate(targets, 'publications', (papers) => {
+    return populate(targets, 'publications', (papers) => {
       const sorted = sortPapers(papers);
       for (const target of targets) {
         const topic = target.dataset.topic;
@@ -365,20 +420,30 @@
     case 'home': {
       const papers = list('latest-papers');
       const news = list('latest-news');
-      populate([papers], 'publications', (entries) => {
-        renderLatest(papers, sortPapers(entries), (paper) => paperCard(paper, true), 'No publications yet.');
-      });
-      populate([news], 'news', (entries) => {
-        renderLatest(news, sortNews(entries), newsRow, 'No news yet.');
-      });
+      Promise.all([
+        populate([view], 'home', async (data) => renderHome(view, data, await site), 'object'),
+        populate([papers], 'publications', (entries) => {
+          renderLatest(papers, sortPapers(entries), (paper) => paperCard(paper, true), 'No publications yet.');
+        }),
+        populate([news], 'news', (entries) => {
+          renderLatest(news, sortNews(entries), newsRow, 'No news yet.');
+        })
+      ]).then(() => scrollToHash(view));
       break;
     }
     case 'research':
-      setupResearch();
+      populate([view], 'research', async (data) => {
+        renderResearch(view, data);
+        await setupResearch();
+        scrollToHash(view);
+      }, 'object');
       break;
     case 'publications': {
       const papers = list('papers');
-      populate([papers], 'publications', (entries) => renderPublications(papers, entries));
+      populate([papers], 'publications', async (entries) => {
+        const profile = await site.catch(() => null);
+        renderPublications(papers, entries, profile?.publicationName);
+      });
       break;
     }
     case 'teaching': {
@@ -401,5 +466,11 @@
       }));
       break;
     }
+    case 'about':
+      populate([view], 'about', (data) => {
+        renderAbout(view, data);
+        scrollToHash(view);
+      }, 'object');
+      break;
   }
 })();
