@@ -232,10 +232,16 @@ import { element, externalLink, renderAbout, renderHome, renderResearch } from '
     body.append(element('h3', '', paper.title), paperMeta(paper, 'gx-meta'));
     if (!compact) {
       const authors = element('p', 'gx-authors');
-      const parts = publicationName ? paper.authors.split(publicationName) : [paper.authors];
-      parts.forEach((part, index) => {
-        if (index > 0) authors.append(element('strong', '', publicationName));
-        authors.append(document.createTextNode(part));
+      const corresponding = new Set(paper.correspondingAuthors ?? []);
+      paper.authors.split(',').forEach((author, index) => {
+        const name = author.trim();
+        if (index > 0) authors.append(', ');
+        authors.append(name === publicationName ? element('strong', '', name) : name);
+        if (corresponding.has(name)) {
+          const marker = element('sup', '', '*');
+          marker.title = 'Corresponding author';
+          authors.append(marker);
+        }
       });
       body.append(authors);
     }

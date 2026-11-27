@@ -41,6 +41,7 @@ python -m http.server 8000 --bind 127.0.0.1
   "id": "dehkharghanian2027uiosbr",
   "title": "User Intention Oriented Session-Based Recommendation via Review–Explore Balancing",
   "authors": "Helena Dehkharghanian, Guangning Xu, Liping Jing, Michael Kwok-Po Ng",
+  "correspondingAuthors": ["Guangning Xu"],
   "venue": "SSCI",
   "conference": {
     "year": "2027",
@@ -65,7 +66,8 @@ python -m http.server 8000 --bind 127.0.0.1
 - **期刊论文**使用 `"kind": "journal"`，`year` 填发表年份，`date` 可填更具体的发表时间，例如 `"2024-09"`。
 - **会议论文**使用 `"kind": "conference"`。`venue` 填会议简称，`conference.year` 填举办年份，`startDate` 和 `endDate` 填官方日程。会议分轨可以填 `conference.track`，例如 `"Findings"`。`conference.source` 可保存官方日程链接。
 - **录用时间**写在 `acceptance`。`year` 是 Publications 归类用的年份，确认收到通知的日期后可补 `date`，已知的通知时刻可按原记录填 `time`。`announcementDate` 是网站公布录用的日期，`source` 可记录链接或来源说明。页面只显示年份，具体日期用于同一年内排序，优先使用录用日期，其次用公告日或会议日期。
-- **引用**保存在 `bib`，Cite 按该字段显示。BibTeX 年份以出版社推荐引用为准。已有的完整摘要和通讯作者资料分别存于 `abstract` 和 `correspondingAuthors`，页面简介用 `summary`。
+- **通讯作者**填在 `correspondingAuthors` 数组里。使用与 `authors` 中拼写一致的全名，Publications 会在对应姓名右上角加 `*`。
+- **引用**保存在 `bib`，Cite 按该字段显示。BibTeX 年份以出版社推荐引用为准。完整摘要存于 `abstract`，页面简介用 `summary`。
 - `topic` 选择 `efficient`、`graphs`、`spatiotemporal` 或 `nlp`，分别对应 Research 的高效基础模型、图学习、时空学习和早期自然语言处理研究。
 - `paper`、`code`、`slides` 和 `talk` 可按实际情况填写。没有链接的字段可省略或留空。论文配图放在 `publications/figures/`，`image` 填 `/publications/figures/TransKV.png` 这类路径，大小写与文件名一致。`image` 留空时显示论文缩略图占位。
 - 首页自动取排序靠前的三篇。Research 使用同一份数据按主题列出论文。
