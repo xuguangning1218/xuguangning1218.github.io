@@ -37,7 +37,6 @@
         "year": "2026",
         "program": "Guangdong Provincial General Research Grant",
         "role": "Principal Investigator",
-        "funding": "RMB 100,000",
         "description": "This project uses complex Hermitian tensors to extend spectral methods to directed, multi-relational spatiotemporal graphs. It models how events evolve over time and how the strengths of their relationships change."
       },
       {
@@ -46,7 +45,6 @@
         "year": "2026",
         "program": "RGC Research Matching Grant",
         "role": "Principal Investigator",
-        "funding": "HKD 650,000",
         "description": "Develops multimodal foundation models for business applications."
       },
       {
@@ -54,7 +52,6 @@
         "year": "2025",
         "program": "National Key R&D Program",
         "role": "Participant",
-        "funding": "RMB 3,000,000 total project funding",
         "description": "Inspired by how people learn and transfer concepts, this project develops methods that help large models represent and update concepts over time and explain how those concepts connect inputs to outputs."
       }
     ]
