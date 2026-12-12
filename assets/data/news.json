@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-12",
+    "text": "I am a co-organizer of the Workshop on Scientific Computing and Data Science, taking place at Hong Kong Baptist University on December 16, 2026.",
+    "references": [
+      {
+        "label": "Workshop website",
+        "href": "https://xuguangning1218.github.io/hkbu-scds-workshop-2026/index.html"
+      },
+      {
+        "label": "HKBU event page",
+        "href": "https://www.math.hkbu.edu.hk/news-events/events/workshops/d3mmov655o52cm30qz48mal5"
+      }
+    ]
+  },
+  {
     "date": "2026-11-26",
     "label": "Guangdong Provincial General Research Grant",
     "text": " was awarded to support my work as Principal Investigator on directed, multi-relational spatiotemporal graphs.",

@@ -307,9 +307,12 @@ import { element, externalLink, renderAbout, renderHome, renderResearch } from '
     } else {
       paragraph.textContent = item.text;
     }
-    if (item.reference) {
-      paragraph.append(document.createTextNode(' '), externalLink(item.referenceLabel || 'Read more', item.reference));
-    }
+    const references = item.references ?? (item.reference
+      ? [{ label: item.referenceLabel || 'Read more', href: item.reference }]
+      : []);
+    references.forEach(({ label, href }, index) => {
+      paragraph.append(document.createTextNode(index === 0 ? ' ' : ' · '), externalLink(label, href));
+    });
     row.append(time, paragraph);
     return row;
   }
